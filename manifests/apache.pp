@@ -9,7 +9,7 @@ class vs_lamp::apache (
 		mpm_module 		=> 'prefork',
 	}
     
-	# Apache modules
+    # Apache modules
 	$apacheModules.each |String $value| {
 		notice( "APACHE MODULE: ${value}" )
 		if ( "${value}" == "ssl" ) {

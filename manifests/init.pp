@@ -66,6 +66,7 @@ class vs_lamp (
     if ( $useMkCert ) {
         class { '::vs_lamp::mkcert':
             mkCert  => $mkCert,
+            # stage   => 'after-main',
         }
     }
 }

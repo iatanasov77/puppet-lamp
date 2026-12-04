@@ -4,8 +4,12 @@ define vs_lamp::create_ssl_certificate (
 ) {
     exec { "OpenSsl_SelfSignedCertificate_${hostName}":
         command => "/usr/local/bin/OpenSsl_SelfSignedCertificate.sh ${sslHost}",
-    } ->
-    exec { "CopySelfSignedCertificateToTrustSources_${hostName}":
+    }
+    
+    ##############################################################################
+    # Trust Certificate
+    ##############################################################################
+    -> exec { "CopySelfSignedCertificateToTrustSources_${hostName}":
         command => "cp /etc/pki/tls/certs/${sslHost}.crt /etc/pki/ca-trust/source/anchors/"
     }
 }
